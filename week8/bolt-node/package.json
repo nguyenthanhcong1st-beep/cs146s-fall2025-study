@@ -1,0 +1,14 @@
+{
+  "name": "pocket-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Vietnamese task tracker, zero npm dependencies",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  }
+}

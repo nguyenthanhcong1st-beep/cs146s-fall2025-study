@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Action Item Extractor</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; margin: 2rem auto; max-width: 800px; padding: 0 1rem; }
+      h1 { font-size: 1.5rem; }
+      textarea { box-sizing: border-box; width: 100%; min-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace; }
+      button { padding: 0.5rem 1rem; }
+      .items { margin-top: 1rem; }
+      .item { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; }
+      .muted { color: #6b7280; font-size: 0.875rem; }
+      .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .note { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <h1>Action Item Extractor</h1>
+
+    <label for="text">Notes</label>
+    <textarea id="text" placeholder="Paste notes here...&#10;e.g.&#10;- [ ] Set up database&#10;- Implement extract endpoint"></textarea>
+    <div class="row">
+      <label class="row"><input id="save_note" type="checkbox" checked /> Save as note</label>
+      <button id="extract">Extract</button>
+      <button id="extract-llm">Extract LLM</button>
+    </div>
+
+    <p id="items-status" role="status"></p>
+    <div class="items" id="items"></div>
+
+    <section aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved notes</h2>
+      <button id="list-notes">List Notes</button>
+      <p id="notes-status" role="status"></p>
+      <ol id="saved-notes"></ol>
+    </section>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

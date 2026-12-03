@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Planner</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M8 7h8M8 11h8M8 15h5"/>
+        </svg>
+        <h1>Pocket Planner</h1>
+      </div>
+      <p class="tagline">Sổ tay công việc hằng ngày</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor card">
+      <h2 id="editor-title-heading" class="card-heading">Công việc mới</h2>
+      <form id="task-form" novalidate>
+        <label class="field">
+          <span class="field-label">Tiêu đề</span>
+          <input type="text" id="title" name="title" maxlength="120" required autocomplete="off" placeholder="Ví dụ: Đi chợ cuối tuần">
+        </label>
+        <label class="field">
+          <span class="field-label">Ghi chú</span>
+          <textarea id="details" name="details" rows="6" maxlength="4000" placeholder="Ghi chú thêm (tùy chọn)"></textarea>
+        </label>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Thêm công việc</button>
+          <button type="button" id="cancel-btn" class="btn btn-ghost" hidden>Hủy</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list card">
+      <div class="list-head">
+        <h2 class="card-heading">Công việc</h2>
+        <span id="progress-count" class="progress-count" role="status">0/0 đã xong</span>
+      </div>
+      <div class="filters" role="tablist" aria-label="Lọc công việc">
+        <button type="button" class="filter is-active" data-filter="all">Tất cả</button>
+        <button type="button" class="filter" data-filter="active">Đang làm</button>
+        <button type="button" class="filter" data-filter="done">Đã xong</button>
+      </div>
+      <p id="list-error" class="form-error" role="alert" hidden></p>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog" class="dialog-body">
+      <p>Bạn có chắc muốn xóa công việc này không?</p>
+      <p id="confirm-title" class="dialog-task-title"></p>
+      <div class="form-actions">
+        <button value="cancel" class="btn btn-ghost">Hủy</button>
+        <button value="confirm" class="btn btn-danger">Xóa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

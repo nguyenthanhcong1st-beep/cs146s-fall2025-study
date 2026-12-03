@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modern Software Dev Starter</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Modern Software Dev Starter</h1>
+
+      <section>
+        <h2>Notes</h2>
+        <form id="note-form">
+          <input id="note-title" aria-label="Title" placeholder="Title" maxlength="200" required />
+          <input id="note-content" aria-label="Content" placeholder="Content" maxlength="10000" required />
+          <button id="note-submit" type="submit">Add note</button>
+          <button id="note-cancel" type="button" hidden>Cancel</button>
+        </form>
+        <p id="note-status" role="status"></p>
+        <ul id="notes"></ul>
+      </section>
+
+      <section>
+        <h2>Action Items</h2>
+        <form id="action-form">
+          <input id="action-desc" aria-label="Description" placeholder="Description" required />
+          <button id="action-add" type="submit">Add</button>
+        </form>
+        <div class="toolbar">
+          <label for="action-filter">Show</label>
+          <select id="action-filter">
+            <option value="">All items</option>
+            <option value="false">Open</option>
+            <option value="true">Completed</option>
+          </select>
+          <button id="action-bulk" type="button" disabled>Complete selected</button>
+        </div>
+        <p id="action-status" role="status"></p>
+        <ul id="actions"></ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

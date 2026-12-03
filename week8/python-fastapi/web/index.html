@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket Planner</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>Pocket Planner<span>.</span></h1>
+      <p>Việc cần làm và những việc bạn đã hoàn thành.</p>
+    </header>
+    <div class="board">
+      <section class="panel editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Thêm công việc</h2>
+        <form id="editor">
+          <label for="title">Tiêu đề</label>
+          <input id="title" name="title" maxlength="120" required placeholder="Ví dụ: Ôn lại bài Week 8">
+          <label for="details">Ghi chú</label>
+          <textarea id="details" name="details" maxlength="4000" rows="4" placeholder="Nội dung cần nhớ"></textarea>
+          <div class="controls">
+            <button id="save" class="primary">Thêm công việc</button>
+            <button id="cancel" type="button" hidden>Hủy</button>
+          </div>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <div><h2 id="list-title">Danh sách</h2><p id="count" class="muted"></p></div>
+          <select id="filter" aria-label="Lọc công việc">
+            <option value="all">Tất cả</option><option value="open">Đang làm</option><option value="done">Đã xong</option>
+          </select>
+        </div>
+        <ul id="tasks" class="tasks"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
