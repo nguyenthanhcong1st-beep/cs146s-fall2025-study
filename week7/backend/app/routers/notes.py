@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from ..db import get_db
 from ..models import Note
 from ..schemas import NoteCreate, NotePatch, NoteRead
+from ..services.extract import extract_action_items
 
 router = APIRouter(prefix="/notes", tags=["notes"])
 
@@ -81,3 +82,10 @@ def delete_note(
 ) -> None:
     db.delete(require_note(db, note_id))
     db.flush()
+
+
+@router.get("/{note_id}/action-items/preview", response_model=list[str])
+def preview_action_items(
+    note_id: Annotated[int, Path(ge=1, le=2**63 - 1)], db: Session = Depends(get_db)
+) -> list[str]:
+    return extract_action_items(require_note(db, note_id).content)
