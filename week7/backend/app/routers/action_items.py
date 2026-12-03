@@ -1,7 +1,7 @@
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
-from sqlalchemy import asc, desc, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -9,6 +9,15 @@ from ..models import ActionItem
 from ..schemas import ActionItemCreate, ActionItemPatch, ActionItemRead
 
 router = APIRouter(prefix="/action-items", tags=["action_items"])
+
+
+ACTION_SORT_COLUMNS = {
+    "id": ActionItem.id,
+    "description": ActionItem.description,
+    "completed": ActionItem.completed,
+    "created_at": ActionItem.created_at,
+    "updated_at": ActionItem.updated_at,
+}
 
 
 def require_item(db: Session, record_id: int) -> ActionItem:
@@ -21,21 +30,22 @@ def require_item(db: Session, record_id: int) -> ActionItem:
 @router.get("/", response_model=list[ActionItemRead])
 def list_items(
     db: Session = Depends(get_db),
-    completed: Optional[bool] = None,
-    skip: int = 0,
-    limit: int = Query(50, le=200),
+    completed: bool | None = None,
+    skip: int = Query(0, ge=0, le=2**63 - 1),
+    limit: int = Query(50, ge=0, le=200),
     sort: str = Query("-created_at"),
 ) -> list[ActionItemRead]:
     stmt = select(ActionItem)
     if completed is not None:
         stmt = stmt.where(ActionItem.completed.is_(completed))
 
-    sort_field = sort.lstrip("-")
-    order_fn = desc if sort.startswith("-") else asc
-    if hasattr(ActionItem, sort_field):
-        stmt = stmt.order_by(order_fn(getattr(ActionItem, sort_field)))
+    column = ACTION_SORT_COLUMNS.get(sort.removeprefix("-"))
+    if column is None:
+        stmt = stmt.order_by(ActionItem.created_at.desc(), ActionItem.id.desc())
+    elif sort.startswith("-"):
+        stmt = stmt.order_by(column.desc(), ActionItem.id.desc())
     else:
-        stmt = stmt.order_by(desc(ActionItem.created_at))
+        stmt = stmt.order_by(column.asc(), ActionItem.id.asc())
 
     rows = db.execute(stmt.offset(skip).limit(limit)).scalars().all()
     return [ActionItemRead.model_validate(row) for row in rows]

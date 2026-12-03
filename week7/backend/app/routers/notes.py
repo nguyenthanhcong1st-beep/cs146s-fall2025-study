@@ -1,7 +1,7 @@
-from typing import Annotated, Optional
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
-from sqlalchemy import asc, desc, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -10,6 +10,15 @@ from ..schemas import NoteCreate, NotePatch, NoteRead
 from ..services.extract import extract_action_items
 
 router = APIRouter(prefix="/notes", tags=["notes"])
+
+
+NOTE_SORT_COLUMNS = {
+    "id": Note.id,
+    "title": Note.title,
+    "content": Note.content,
+    "created_at": Note.created_at,
+    "updated_at": Note.updated_at,
+}
 
 
 def require_note(db: Session, record_id: int) -> Note:
@@ -22,21 +31,22 @@ def require_note(db: Session, record_id: int) -> Note:
 @router.get("/", response_model=list[NoteRead])
 def list_notes(
     db: Session = Depends(get_db),
-    q: Optional[str] = None,
-    skip: int = 0,
-    limit: int = Query(50, le=200),
+    q: str | None = None,
+    skip: int = Query(0, ge=0, le=2**63 - 1),
+    limit: int = Query(50, ge=0, le=200),
     sort: str = Query("-created_at", description="Sort by field, prefix with - for desc"),
 ) -> list[NoteRead]:
     stmt = select(Note)
     if q:
         stmt = stmt.where((Note.title.contains(q)) | (Note.content.contains(q)))
 
-    sort_field = sort.lstrip("-")
-    order_fn = desc if sort.startswith("-") else asc
-    if hasattr(Note, sort_field):
-        stmt = stmt.order_by(order_fn(getattr(Note, sort_field)))
+    column = NOTE_SORT_COLUMNS.get(sort.removeprefix("-"))
+    if column is None:
+        stmt = stmt.order_by(Note.created_at.desc(), Note.id.desc())
+    elif sort.startswith("-"):
+        stmt = stmt.order_by(column.desc(), Note.id.desc())
     else:
-        stmt = stmt.order_by(desc(Note.created_at))
+        stmt = stmt.order_by(column.asc(), Note.id.asc())
 
     rows = db.execute(stmt.offset(skip).limit(limit)).scalars().all()
     return [NoteRead.model_validate(row) for row in rows]
