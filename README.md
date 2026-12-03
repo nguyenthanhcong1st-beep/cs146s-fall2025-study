@@ -13,7 +13,7 @@ Mã nguồn và báo cáo Week 1–8 của Nguyễn Thành Công.
 | [Week 7](week7/writeup.md) | Bốn thay đổi đã kiểm thử và bốn PR trên GitHub |
 | [Week 8](week8/writeup.md) | Pocket Planner với Python/FastAPI, Java và Bolt/Node.js |
 
-Week 7 đã có bốn PR trên GitHub và đang chờ kết quả review Graphite. Bên dưới là hướng dẫn môi trường từ kho bài tập gốc. Đề bài và mã khởi đầu thuộc [kho bài tập của khóa](https://github.com/mihail911/modern-software-dev-assignments).
+Week 7 có bốn PR trên GitHub, đã được Graphite review và ghi kết quả trong báo cáo. Bên dưới là hướng dẫn môi trường từ kho bài tập gốc. Đề bài và mã khởi đầu thuộc [kho bài tập của khóa](https://github.com/mihail911/modern-software-dev-assignments).
 
 ---
 

@@ -34,6 +34,8 @@ The four [GitHub pull requests](https://github.com/nguyenthanhcong1st-beep/cs146
 
 **Review notes and tradeoffs.** I checked the case where a shorter run of backticks appears inside a longer fence. It must not close the outer fence. The preview remains read-only, so repeated requests produce suggestions without creating duplicate records. Extraction applies deterministic heuristics and gives no confidence score.
 
+**Graphite follow-up.** Fixed the Markdown fence opener and added a regression test in [the follow-up commit](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/644828032ac897eeffc16cde3f4c041260daccbb). The PR 2 suite passed 13 tests after the fix.
+
 ## PR 3 — Add tags and note relationships
 
 **GitHub** [PR #3](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/3) · **Base** `cs146s/week7-02-extraction` · **Head** `cs146s/week7-03-tags` · **Commit** [`82f1789`](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/82f1789179dbcb85f63b99c1bb3a9b4474c9f5b2)
@@ -60,8 +62,17 @@ The four [GitHub pull requests](https://github.com/nguyenthanhcong1st-beep/cs146
 
 ## Reflection
 
-The local review concentrated on API behavior, unintended writes, SQLite constraints, and whether each regression test would fail for a plausible implementation mistake. The strongest examples were the explicit-null PATCH behavior in PR 1, the longer Markdown fence in PR 2, per-connection foreign keys in PR 3, and the identical timestamps in PR 4.
+Graphite Agent, the current name for Diamond, completed an AI review on all four PRs. The GitHub checks show the result for each review.
 
-Graphite AI review is pending GitHub App setup for the study repository. The four pull requests and manual review notes are available above. Specific findings from Graphite will be compared against the same branch diff and checked against the regression tests.
+| PR | Manual review | Graphite Agent |
+| --- | --- | --- |
+| #1 | Manual review checked that omitted PATCH fields preserve their values, explicit nulls return 422, and deletion leaves unrelated rows intact. | [Completed](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/runs/144492890917). 0 comments. |
+| #2 | Manual review checked that shorter backtick runs leave a longer fence open and repeated preview requests create no Action Items. | [Completed](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/runs/144493773448). [1 comment](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/2#discussion_r4789449268) found that inline code could be mistaken for an opening fence, hiding later tasks. |
+| #3 | Manual review checked that both engines enable SQLite foreign keys per connection and that removing a note or tag cleans up only the link rows. | [Completed](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/runs/144493005966). 0 comments. |
+| #4 | Manual review checked that fixtures had identical timestamps and repeated labels, so unstable ordering would fail the pagination tests. | [Completed](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/runs/144492965796). 0 comments. |
 
-Open the Files changed tab on each PR to inspect its task diff.
+Graphite was more effective on the opening-fence edge case in PR 2. The manual pass had checked how a valid fence closes, and Graphite supplied a short input that exposed a separate error in how a fence opens. The new test failed before the change and passed afterward. The fix follows the [CommonMark rule for fenced code blocks](https://spec.commonmark.org/0.31.2/#fenced-code-blocks). For PRs 1, 3, and 4, the manual review supplies specific checks for API behavior, SQLite cleanup, and sort ties. Graphite completed each check without adding comments.
+
+I would use AI review as a second pass. When it flags an issue, I would read the affected code, reproduce the problem with a focused test, and rerun the suite after the fix. A completed check with zero comments gives limited confidence. The regression tests and manual review provide direct evidence for the behaviors covered here.
+
+After the fix, PR 2 passed 13 tests, PR 3 passed 16, and PR 4 and main each passed 29. The frontend JavaScript also passed its syntax check.
