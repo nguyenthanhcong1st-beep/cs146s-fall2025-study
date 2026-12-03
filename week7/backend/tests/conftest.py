@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
-from backend.app.db import get_db
+from backend.app.db import enable_foreign_keys, get_db
 from backend.app.main import app
 from backend.app.models import Base
 
@@ -16,6 +16,7 @@ def client(tmp_path: Path) -> Generator[TestClient, None, None]:
     db_path = tmp_path / "test.db"
     engine = create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
     testing_session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    event.listen(engine, "connect", enable_foreign_keys)
     Base.metadata.create_all(bind=engine)
 
     def override_get_db():
