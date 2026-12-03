@@ -47,6 +47,11 @@ def test_extraction_skips_fenced_examples():
     assert extract_action_items("```\nTODO: inside unclosed fence") == []
 
 
+def test_extraction_preserves_tasks_after_inline_code():
+    text = "```code```\n- [ ] Actual task"
+    assert extract_action_items(text) == ["Actual task"]
+
+
 def test_note_preview_is_read_only(client):
     note = client.post("/notes/", json={"title": "Plan", "content": "- [ ] Draft release notes"})
     assert note.status_code == 201

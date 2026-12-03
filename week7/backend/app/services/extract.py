@@ -19,8 +19,11 @@ def extract_action_items(text: str) -> list[str]:
                     fence = ""
             continue
         if marker:
-            fence = marker[1]
-            continue
+            ticks, info = marker.groups()
+            # CommonMark permits backticks in tilde fence info strings only.
+            if ticks[0] == "~" or "`" not in info:
+                fence = ticks
+                continue
 
         line = LIST_MARKER.sub("", line, count=1)
         checkbox = CHECKBOX.fullmatch(line)
