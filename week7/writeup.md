@@ -8,11 +8,11 @@
 | AI development tool | Codex |
 | References | [Assignment](assignment.md) · [Graphite AI review setup](https://graphite.com/docs/ai-reviews-setup) |
 
-The four PR descriptions below are local drafts. Each maps to one commit and one branch. The branches are stacked so each proposed PR targets its immediate predecessor. The only configured Git remote is the instructor's repository. The branches were kept local by request, and Graphite review comments are pending publication to a user-owned repository with AI reviews enabled.
+The four [GitHub pull requests](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pulls) form a stack. Each PR targets its immediate predecessor and shows the diff for one task. The first PR targets a dedicated review base created from the starter backend.
 
-## Draft PR 1 — Validate API inputs and add deletion endpoints
+## PR 1 — Validate API inputs and add deletion endpoints
 
-**Base** `fall2025` at `ca2df55` · **Head** `cs146s/week7-01-api` · **Commit** `f296e9c`
+**GitHub** [PR #1](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/1) · **Base** `cs146s/week7-base` · **Head** `cs146s/week7-01-api` · **Commit** [`a0ef0a9`](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/a0ef0a9c5ccaa5783992c4f81f7c556675b2f929)
 
 **Implementation brief.** Add deletion for Notes and Action Items. Validate and trim inputs, distinguish invalid input from missing rows, and test that rejected updates leave stored data intact.
 
@@ -22,9 +22,9 @@ The four PR descriptions below are local drafts. Each maps to one commit and one
 
 **Review notes and tradeoffs.** I reviewed the validation paths and checked that an omitted PATCH field leaves its stored value intact, while explicit null receives `422`. That is a deliberate API tightening. I also verified the empty `204` body and used a second record to catch deletion that affects unrelated data. Deletion is exposed through the API.
 
-## Draft PR 2 — Recognize Markdown tasks and preview extracted items
+## PR 2 — Recognize Markdown tasks and preview extracted items
 
-**Base** `cs146s/week7-01-api` · **Head** `cs146s/week7-02-extraction` · **Commit** `1001e76`
+**GitHub** [PR #2](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/2) · **Base** `cs146s/week7-01-api` · **Head** `cs146s/week7-02-extraction` · **Commit** [`2286e18`](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/2286e182cac94af1fa1794acd14893c558330cf0)
 
 **Implementation brief.** Extend the existing action extractor for Markdown tasks, ignore completed items and fenced examples, and expose a read-only preview from a note.
 
@@ -34,9 +34,9 @@ The four PR descriptions below are local drafts. Each maps to one commit and one
 
 **Review notes and tradeoffs.** I checked the case where a shorter run of backticks appears inside a longer fence. It must not close the outer fence. The preview remains read-only, so repeated requests produce suggestions without creating duplicate records. Extraction applies deterministic heuristics and gives no confidence score.
 
-## Draft PR 3 — Add tags and note relationships
+## PR 3 — Add tags and note relationships
 
-**Base** `cs146s/week7-02-extraction` · **Head** `cs146s/week7-03-tags` · **Commit** `5bfb546`
+**GitHub** [PR #3](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/3) · **Base** `cs146s/week7-02-extraction` · **Head** `cs146s/week7-03-tags` · **Commit** [`82f1789`](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/82f1789179dbcb85f63b99c1bb3a9b4474c9f5b2)
 
 **Implementation brief.** Add a relationship with an additive SQLite schema and expose API operations for both the tags and their links to notes.
 
@@ -46,9 +46,9 @@ The four PR descriptions below are local drafts. Each maps to one commit and one
 
 **Review notes and tradeoffs.** SQLite requires foreign-key enforcement for each connection. I verified that both the runtime and test engine install the same connection hook and that deleting either parent preserves the other. Tag operations are available through the API and use SQLite's conflict handling.
 
-## Draft PR 4 — Stabilize ordering and cover pagination boundaries
+## PR 4 — Stabilize ordering and cover pagination boundaries
 
-**Base** `cs146s/week7-03-tags` · **Head** `cs146s/week7-04-pagination` · **Commit** `f4f52c3`
+**GitHub** [PR #4](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/pull/4) · **Base** `cs146s/week7-03-tags` · **Head** `cs146s/week7-04-pagination` · **Commit** [`2eed60d`](https://github.com/nguyenthanhcong1st-beep/cs146s-fall2025-study/commit/2eed60d707276bd3089f15c8f7e312db4c841d32)
 
 **Implementation brief.** Seed deterministic fixtures and exercise filtering, sorting, and page boundaries on Notes and Action Items. Correct behavior that makes page results unstable.
 
@@ -62,6 +62,6 @@ The four PR descriptions below are local drafts. Each maps to one commit and one
 
 The local review concentrated on API behavior, unintended writes, SQLite constraints, and whether each regression test would fail for a plausible implementation mistake. The strongest examples were the explicit-null PATCH behavior in PR 1, the longer Markdown fence in PR 2, per-connection foreign keys in PR 3, and the identical timestamps in PR 4.
 
-A Graphite comparison requires comments tied to the published PRs. No Graphite output was generated for these local branches, so there is no evidence yet to compare which review caught more or gave clearer explanations. When that output is available, compare each comment against the same branch diff and confirm behavioral claims with a reproducible test before accepting them. I would give higher weight to review comments that show which input or state breaks the contract and check broad claims against the actual API and database behavior.
+Graphite AI review is pending GitHub App setup for the study repository. The four pull requests and manual review notes are available above. Specific findings from Graphite will be compared against the same branch diff and checked against the regression tests.
 
-For a local diff, use `git show <commit>`. Review any proposed changes against the branch base above before opening the PR.
+Open the Files changed tab on each PR to inspect its task diff.

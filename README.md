@@ -10,10 +10,10 @@ Mã nguồn và báo cáo Week 1–8 của Nguyễn Thành Công.
 | [Week 4](week4/writeup.md) | Hai quy trình Codex và tìm kiếm Notes |
 | [Week 5](week5/writeup.md) | Phát triển song song với agent, kiểm thử và mở rộng ứng dụng |
 | [Week 6](week6/writeup.md) | Sửa lỗi bảo mật và quét lại bằng Semgrep |
-| [Week 7](week7/writeup.md) | Bốn thay đổi đã kiểm thử, kèm bốn bản nháp PR cục bộ |
+| [Week 7](week7/writeup.md) | Bốn thay đổi đã kiểm thử và bốn PR trên GitHub |
 | [Week 8](week8/writeup.md) | Pocket Planner với Python/FastAPI, Java và Bolt/Node.js |
 
-Phần mở PR và review Graphite của Week 7 vẫn đang chờ. Bên dưới là hướng dẫn môi trường từ kho bài tập gốc. Đề bài và mã khởi đầu thuộc [kho bài tập của khóa](https://github.com/mihail911/modern-software-dev-assignments).
+Week 7 đã có bốn PR trên GitHub và đang chờ kết quả review Graphite. Bên dưới là hướng dẫn môi trường từ kho bài tập gốc. Đề bài và mã khởi đầu thuộc [kho bài tập của khóa](https://github.com/mihail911/modern-software-dev-assignments).
 
 ---
 

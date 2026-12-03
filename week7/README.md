@@ -1,6 +1,6 @@
 # Week 7
 
-Week 7 uses FastAPI, SQLite and a static frontend. The four local PR drafts and review notes are in [writeup.md](writeup.md).
+Week 7 uses FastAPI, SQLite and a static frontend. The four GitHub PR links and review notes are in [writeup.md](writeup.md).
 
 ## Run locally on this Windows setup
 
